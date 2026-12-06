@@ -1,4 +1,4 @@
-```jsx
+
 import { useState, useEffect } from "react";
 import "./App.css";
 
@@ -9,6 +9,7 @@ function App() {
 
   const [input, setInput] = useState("");
   const [filter, setFilter] = useState("All");
+  const [search, setSearch] = useState("");
 
   // Save tasks whenever they change
   useEffect(() => {
@@ -47,10 +48,19 @@ function App() {
 
   // Filter tasks
   const filteredTasks = tasks.filter((task) => {
-    if (filter === "Completed") return task.completed;
-    if (filter === "Pending") return !task.completed;
-    return true;
-  });
+  const matchesFilter =
+    filter === "Completed"
+      ? task.completed
+      : filter === "Pending"
+      ? !task.completed
+      : true;
+
+  const matchesSearch = task.title
+    .toLowerCase()
+    .includes(search.toLowerCase());
+
+  return matchesFilter && matchesSearch;
+});
 
   const completedCount = tasks.filter(
     (task) => task.completed
@@ -75,6 +85,14 @@ function App() {
         </div>
 
         <div className="stats">
+          <div className="search-section">
+  <input
+    type="text"
+    placeholder="Search tasks..."
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+  />
+</div>
           <span>Total: {tasks.length}</span>
           <span>Completed: {completedCount}</span>
           <span>Pending: {tasks.length - completedCount}</span>
@@ -121,4 +139,3 @@ function App() {
 }
 
 export default App;
-```

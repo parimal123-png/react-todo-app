@@ -101,3 +101,13 @@ button {
   color: #999;
   padding: 20px;
 }
+.search-section {
+  margin-top: 20px;
+}
+
+.search-section input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
